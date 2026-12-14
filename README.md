@@ -1,6 +1,6 @@
 # Business Intelligence para un e-commerce en Looker Studio
 
-Proyecto integrador de un curso de Business Intelligence: calidad de datos, preparación en Google Sheets, dashboard en Looker Studio y storytelling sobre las ventas 2024 de un e-commerce. Después de terminarlo audité el dashboard con Python, encontré cuatro indicadores mal calculados y los corregí.
+Proyecto integrador de un curso de Business Intelligence: calidad de datos, preparación en Google Sheets, dashboard en Looker Studio y storytelling sobre las ventas 2024 de un e-commerce. 
 
 **Herramientas:** Google Sheets · Looker Studio · Python (pandas) para la verificación
 
