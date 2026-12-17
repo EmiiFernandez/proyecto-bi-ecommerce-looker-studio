@@ -58,7 +58,7 @@ Antes de empezar a postularme, le pedí a Claude (una IA de Anthropic) que revis
 | Clientes: 307 | `ID_Cliente` usado como dimensión | Métrica con recuento distinto de `ID_Cliente` (326) |
 | Torta de medios de pago | Suma de los ID de venta (`SUM(ID_Venta)`) por medio de pago | Recuento distinto de `ID_Venta`: ahora muestra el % de ventas de cada medio |
 
-Después se definió que solo cuentan las ventas completas, por eso los resultados de arriba son distintos de estos valores.
+Después se definió que solo cuentan las ventas completas: el dashboard y los resultados de arriba ya usan ese criterio, con un indicador de ventas perdidas, y por eso son distintos de estos valores.
 
 Con esas correcciones, los KPIs, la tabla de productos y la torta del dashboard coincidieron con los datos. La lección que me llevo: todo KPI de un dashboard tiene que poder reproducirse desde los datos crudos.
 
@@ -93,7 +93,6 @@ proyecto-bi-ecommerce-looker-studio/
 
 ## Próximos pasos
 
-- Actualizar el dashboard para que cuente solo las ventas completas y muestre las ventas perdidas.
 - Hacer la limpieza de la Etapa 2 en SQL o pandas para que todo el proceso sea reproducible, no solo la verificación.
 - Si se suman precios al dataset, medir facturación y ticket promedio.
 
