@@ -1,6 +1,7 @@
 """Recalcula los KPIs del dashboard a partir de data/ventas_2024.csv.
 
-Lo escribí para auditar el dashboard de Looker Studio: cada número del
+Lo escribió Claude (una IA de Anthropic) durante una revisión de mis
+proyectos, para auditar el dashboard de Looker Studio: cada número del
 tablero tiene que poder reproducirse desde los datos.
 
 Uso (desde la raíz del repo):
