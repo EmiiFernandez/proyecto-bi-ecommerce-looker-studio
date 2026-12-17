@@ -25,7 +25,7 @@ El proyecto se hizo en cuatro etapas; cada entregable está en `docs/`.
 2. **Preparación y análisis.** En Google Sheets normalicé las fechas, crucé los medios de pago con `VLOOKUP` y calculé ventas por mes, media, mediana, moda y desvío de unidades, y compras por cliente.
 3. **Dashboard.** Elegí cada gráfico según la pregunta: líneas para la evolución mensual, torta para los medios de pago, tabla para los productos más vendidos. Además hice una versión optimizada: reemplacé el treemap de compra promedio por cliente por un top 10, que se lee mejor.
 4. **Storytelling.** Presentación de los hallazgos a partir del dashboard.
-5. **Verificación.** Con `verificar_kpis.py` recalculo en pandas cada KPI desde el CSV.
+5. **Verificación.** `verificar_kpis.py` recalcula en pandas cada KPI desde el CSV.
 
 ## Resultados
 
@@ -44,9 +44,9 @@ El proyecto se hizo en cuatro etapas; cada entregable está en `docs/`.
 
 <img src="images/dashboard.png" alt="Dashboard del proyecto en Looker Studio con los KPIs corregidos" width="700"/>
 
-### Errores que encontré y corregí en el dashboard
+### Errores detectados en una revisión y corregidos en el dashboard
 
-Al recalcular los KPIs con Python, cuatro indicadores no coincidían con los datos:
+Antes de empezar a postularme, le pedí a Claude (una IA de Anthropic) que revisara cada uno de mis proyectos. Al recalcular los KPIs con Python, encontró cuatro indicadores que no coincidían con los datos. Los corregí en el dashboard:
 
 | KPI original | Qué calculaba | Corrección |
 |---|---|---|
