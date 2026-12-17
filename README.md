@@ -12,7 +12,7 @@ Un e-commerce quería entender cómo le fue en 2024: cuánto vendió, a cuántos
 
 ## Datos
 
-- Registro de ventas de 2024 provisto por el curso: 3.000 ventas después de la limpieza, del 31/01/2024 al 30/12/2024.
+- Registro de ventas de 2024 provisto por el curso: 3.000 registros de venta después de la limpieza (2.523 completas, 467 pendientes y 10 canceladas), del 31/01/2024 al 30/12/2024.
 - Columnas: ID de venta, fecha, cliente, producto, cantidad, medio de pago y estado (completa, pendiente o cancelada), más una tabla auxiliar con los 5 medios de pago.
 - El dataset no tiene precios, así que se mide en ventas (transacciones) y unidades, no en montos.
 - `data/ventas_2024.csv` es la hoja `ventas` del Excel de la Etapa 2, exportada para poder reproducir los KPIs con código.
@@ -29,18 +29,21 @@ El proyecto se hizo en cuatro etapas; cada entregable está en `docs/`.
 
 ## Resultados
 
+**Definición:** solo cuenta como venta la que está completa. Las pendientes y las canceladas son ventas perdidas para la empresa.
+
 | Indicador | Valor |
 |---|---|
-| Ventas (transacciones) | 3.000 |
-| Unidades vendidas | 10.441 |
-| Unidades promedio por venta | 3,48 |
+| Ventas completas | 2.523 |
+| Ventas perdidas (pendientes + canceladas) | 477 (15,9 %) |
+| Unidades vendidas | 8.834 |
+| Unidades promedio por venta | 3,50 |
 | Clientes distintos | 326 |
 | Productos distintos | 38 |
 
-- **Estado:** el 84 % de las ventas está completa (2.523), el 15,6 % pendiente (467) y 10 fueron canceladas.
-- **Evolución mensual:** de febrero a diciembre las ventas se mueven entre 249 y 309 por mes. Junio es el mes con más actividad: 309 ventas y 1.077 unidades. Enero aparece muy bajo solo porque los datos arrancan el 31 de enero; no es una caída de ventas.
-- **Medios de pago:** Mercado Pago 29 %, transferencia 26,3 %, efectivo 18,3 %, tarjeta de débito 17,8 % y tarjeta de crédito 8,6 %.
-- **Productos:** los que más unidades venden son el 26 (375), el 27 (357) y el 29 (350).
+- **Ventas perdidas:** 477 de los 3.000 registros (15,9 %) no se concretaron: 467 quedaron pendientes y 10 se cancelaron, con 1.607 unidades.
+- **Evolución mensual:** de febrero a diciembre las ventas completas se mueven entre 210 y 263 por mes. Junio es el mes con más actividad: 263 ventas y 905 unidades. Enero aparece muy bajo solo porque los datos arrancan el 31 de enero; no es una caída de ventas.
+- **Medios de pago:** Mercado Pago 28,9 %, transferencia 25,2 %, efectivo 18,5 %, tarjeta de débito 18,4 % y tarjeta de crédito 8,9 %.
+- **Productos:** los que más unidades venden son el 27 (330), el 26 (313) y el 29 (310).
 
 <img src="images/dashboard.png" alt="Dashboard del proyecto en Looker Studio con los KPIs corregidos" width="700"/>
 
@@ -55,7 +58,9 @@ Antes de empezar a postularme, le pedí a Claude (una IA de Anthropic) que revis
 | Clientes: 307 | `ID_Cliente` usado como dimensión | Métrica con recuento distinto de `ID_Cliente` (326) |
 | Torta de medios de pago | Suma de los ID de venta (`SUM(ID_Venta)`) por medio de pago | Recuento distinto de `ID_Venta`: ahora muestra el % de ventas de cada medio |
 
-Ahora los KPIs, la tabla de productos y la torta del dashboard coinciden con `verificar_kpis.py`. La lección que me llevo: todo KPI de un dashboard tiene que poder reproducirse desde los datos crudos.
+Después se definió que solo cuentan las ventas completas, por eso los resultados de arriba son distintos de estos valores.
+
+Con esas correcciones, los KPIs, la tabla de productos y la torta del dashboard coincidieron con los datos. La lección que me llevo: todo KPI de un dashboard tiene que poder reproducirse desde los datos crudos.
 
 ## Cómo ejecutarlo
 
@@ -88,7 +93,7 @@ proyecto-bi-ecommerce-looker-studio/
 
 ## Próximos pasos
 
-- Agregar al dashboard un indicador de ventas pendientes (hoy son el 15,6 %).
+- Actualizar el dashboard para que cuente solo las ventas completas y muestre las ventas perdidas.
 - Hacer la limpieza de la Etapa 2 en SQL o pandas para que todo el proceso sea reproducible, no solo la verificación.
 - Si se suman precios al dataset, medir facturación y ticket promedio.
 
